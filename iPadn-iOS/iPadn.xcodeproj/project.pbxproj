@@ -1022,7 +1022,6 @@
 		07B91807410A843BBA1314A5 = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
-			path = "Views/SupportView.swift";
 			sourceTree = "<group>";
 		};
 		C6D0230308EF258E44323DB5 = {

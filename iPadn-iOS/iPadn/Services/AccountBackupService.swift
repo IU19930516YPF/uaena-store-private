@@ -457,9 +457,9 @@ enum AccountBackupError: LocalizedError, Equatable {
         case .emptyExport:
             return AppText.text("目前没有可导出的 Apple 账号。")
         case .fileTooLarge:
-            return AppText.text("所选文件过大，请确认它是有效的 iPadn 备份文件。")
+            return AppText.text("所选文件过大，请确认它是有效的 uaena 商店 备份文件。")
         case .invalidFormat:
-            return AppText.text("这不是有效的 iPadn 备份文件。")
+            return AppText.text("这不是有效的 uaena 商店 备份文件。")
         case .wrongBackupKindSettings:
             return AppText.text("请前往「设置 › 备份与维护」导入。")
         case .encryptedUnsupported:
@@ -473,7 +473,7 @@ enum AccountBackupError: LocalizedError, Equatable {
         case .encryptionFailed:
             return AppText.text("无法加密备份文件，请重试。")
         case .unsupportedVersion:
-            return AppText.text("这个备份来自更新版本的 iPadn，请先更新 iPadn。")
+            return AppText.text("这个备份来自更新版本的 uaena 商店，请先更新 uaena 商店。")
         case .invalidAccountEntry:
             return AppText.text("备份文件中存在无效的账号标识，已取消导入。")
         case .emptyAccounts:

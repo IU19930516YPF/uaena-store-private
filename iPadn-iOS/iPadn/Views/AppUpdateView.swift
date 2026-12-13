@@ -90,8 +90,8 @@ struct AppUpdateView: View {
                         Text("标准版含灵动岛实时活动与桌面小组件（签名需 2 个 App ID）；精简版移除扩展（只需 1 个 App ID），其余功能一致。")
                     }
                     Text(downloaded == nil
-                         ? "安装包未签名。下载后在分享面板中选择你安装 iPadn 时用的签名工具（例如 TrollStore、轻松签），按原来的方式安装新版本即可。"
-                         : "安装包已保存在本机，离开这个页面也不用重新下载。点「安装新版本」后，在分享面板中选择你安装 iPadn 时用的签名工具。")
+                         ? "安装包未签名。下载后在分享面板中选择你安装 uaena 商店 时用的签名工具（例如 TrollStore、轻松签），按原来的方式安装新版本即可。"
+                         : "安装包已保存在本机，离开这个页面也不用重新下载。点「安装新版本」后，在分享面板中选择你安装 uaena 商店 时用的签名工具。")
                 }
             }
 
@@ -102,7 +102,7 @@ struct AppUpdateView: View {
                 }
             }
         }
-        .navigationTitle("iPadn 更新")
+        .navigationTitle("uaena 商店 更新")
         .navigationBarTitleDisplayMode(.inline)
         .animation(reduceMotion ? nil : .compatibleSnappy(duration: 0.25), value: progress != nil)
         .animation(reduceMotion ? nil : .compatibleSnappy(duration: 0.25), value: downloaded != nil)

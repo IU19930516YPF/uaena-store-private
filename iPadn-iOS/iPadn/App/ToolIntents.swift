@@ -3,7 +3,7 @@ import Foundation
 
 struct SearchAppIntent: AppIntent {
     static var title: LocalizedStringResource = "搜索应用或商店链接"
-    static var description = IntentDescription("打开 iPadn，搜索名称、App ID、商店链接或 App ID 与版本 ID。")
+    static var description = IntentDescription("打开 uaena 商店，搜索名称、App ID、商店链接或 App ID 与版本 ID。")
     static var openAppWhenRun = true
     @Parameter(title: "搜索内容") var query: String
     static var parameterSummary: some ParameterSummary { Summary("搜索 \(\.$query)") }
@@ -17,7 +17,7 @@ struct SearchAppIntent: AppIntent {
 
 struct ImportIPAIntent: AppIntent {
     static var title: LocalizedStringResource = "导入 IPA 安装包"
-    static var description = IntentDescription("将文件导入 iPadn，并打开下载管理。可用于分享菜单中的快捷指令。")
+    static var description = IntentDescription("将文件导入 uaena 商店，并打开下载管理。可用于分享菜单中的快捷指令。")
     static var openAppWhenRun = true
     @Parameter(title: "IPA 文件") var file: IntentFile
     static var parameterSummary: some ParameterSummary { Summary("导入 \(\.$file)") }

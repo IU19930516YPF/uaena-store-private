@@ -924,7 +924,7 @@ final class AppleService: ObservableObject {
         }
         if Self.isPurchaseStoreSetupAction(raw) {
             RequestFailureLog.recordAppleFailure(response.url ?? endpoint, response: raw, stage: "buy-setup")
-            throw ToolError.message(AppText.text("Apple 需要您先在系统 App Store 中完成账号确认（如同意条款、完善付款信息或首次启用检查）。请先用该账号在系统 App Store 点击一次「获取」任意免费应用，完成后再回 iPadn 下载。"))
+            throw ToolError.message(AppText.text("Apple 需要您先在系统 App Store 中完成账号确认（如同意条款、完善付款信息或首次启用检查）。请先用该账号在系统 App Store 点击一次「获取」任意免费应用，完成后再回 uaena 商店 下载。"))
         }
         // A license acquisition can independently require a new trusted-device
         // approval, even when the previous download token was accepted.

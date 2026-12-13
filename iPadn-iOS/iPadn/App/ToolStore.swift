@@ -53,7 +53,7 @@ struct AppBackup: Codable {
 
     static func decode(_ data: Data) throws -> AppBackup {
         guard data.count <= AccountProfileBackup.maxImportBytes else {
-            throw ToolError.message(AppText.text("备份文件过大，请确认它是有效的 iPadn 备份文件。"))
+            throw ToolError.message(AppText.text("备份文件过大，请确认它是有效的 uaena 商店 备份文件。"))
         }
         if EncryptedBackupEnvelope.isEncryptedEnvelope(data) {
             throw AccountBackupError.encryptedPasswordRequired
@@ -69,10 +69,10 @@ struct AppBackup: Codable {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         guard var backup = try? decoder.decode(AppBackup.self, from: data), backup.format >= 1 else {
-            throw ToolError.message(AppText.text("这不是有效的 iPadn 备份文件。"))
+            throw ToolError.message(AppText.text("这不是有效的 uaena 商店 备份文件。"))
         }
         guard backup.format <= currentFormat else {
-            throw ToolError.message(AppText.text("这个备份来自更新版本的 iPadn，请先更新 iPadn。"))
+            throw ToolError.message(AppText.text("这个备份来自更新版本的 uaena 商店，请先更新 uaena 商店。"))
         }
         if let rawSessions = backup.accountSessions {
             let cleanSessions = try AccountBackupService.deduplicatedSessions(from: rawSessions)
@@ -162,7 +162,6 @@ enum AccountRoute: Hashable, Codable {
     case storage
     case versionSource(UUID)
     case appUpdate
-    case support
 }
 
 struct ExternalDownloadPrompt: Identifiable, Equatable {
@@ -2284,8 +2283,8 @@ final class ToolStore: ObservableObject {
         guard LocalResources.defaults.string(forKey: key) != release.version else { return }
         LocalResources.defaults.set(release.version, forKey: key)
         let content = UNMutableNotificationContent()
-        content.title = AppText.text("iPadn \(release.version) 可以更新了")
-        content.body = AppText.text("打开 iPadn，在「设置」中查看更新内容并下载新版本。")
+        content.title = AppText.text("uaena 商店 \(release.version) 可以更新了")
+        content.body = AppText.text("打开 uaena 商店，在「设置」中查看更新内容并下载新版本。")
         content.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "app-update-" + release.version, content: content, trigger: nil))
     }
@@ -2354,7 +2353,7 @@ final class ToolStore: ObservableObject {
         let content = UNMutableNotificationContent()
         content.title = fresh.count == 1 ? AppText.text("\(fresh.values.first!.name) 有新版本") : AppText.text("\(fresh.count) 个应用有新版本")
         let list = names.joined(separator: AppText.text("、")) + (fresh.count > 3 ? AppText.text(" 等") : "")
-        content.body = AppText.text("\(list)。打开 iPadn 下载新版本。")
+        content.body = AppText.text("\(list)。打开 uaena 商店 下载新版本。")
         content.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "update-" + UUID().uuidString, content: content, trigger: nil))
     }

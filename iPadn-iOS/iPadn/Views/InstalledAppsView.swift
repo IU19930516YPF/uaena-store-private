@@ -79,7 +79,7 @@ struct InstalledAppsView: View {
                             retry: false)
             } else if let issue, apps.isEmpty {
                 requirement(title: "需要连接 LocalDevVPN",
-                            message: "本机应用通过 LocalDevVPN 读取手机上已装的应用。打开 LocalDevVPN 并点按连接，回到 iPadn 后会自动读取。",
+                            message: "本机应用通过 LocalDevVPN 读取手机上已装的应用。打开 LocalDevVPN 并点按连接，回到 uaena 商店 后会自动读取。",
                             retry: true, detail: issue)
             } else if loading && apps.isEmpty {
                 Section {

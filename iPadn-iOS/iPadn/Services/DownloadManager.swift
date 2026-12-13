@@ -1791,7 +1791,7 @@ final class DownloadManager: NSObject, ObservableObject {
                                 self.pendingExternalAutoInstalls.append(externalTarget)
                             }
                         }
-                        self.notify(title: AppText.text("自动安装未完成"), body: AppText.text("打开 iPadn 继续安装 \(name)"))
+                        self.notify(title: AppText.text("自动安装未完成"), body: AppText.text("打开 uaena 商店 继续安装 \(name)"))
                     }
                 }
             }

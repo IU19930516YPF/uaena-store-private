@@ -140,7 +140,7 @@ struct PackageInstallationView: View {
                     .disabled(nativePhase != nil)
                 } footer: {
                     if native {
-                        Text("安装前请先在 LocalDevVPN 中点按连接，完成前请勿退出 iPadn。\n安装后 App Store 能识别并更新这个应用；设备上已有的 App Store 版本会被直接覆盖，数据保留。")
+                        Text("安装前请先在 LocalDevVPN 中点按连接，完成前请勿退出 uaena 商店。\n安装后 App Store 能识别并更新这个应用；设备上已有的 App Store 版本会被直接覆盖，数据保留。")
                     } else {
                         Text(installationHint)
                     }
@@ -171,11 +171,11 @@ struct PackageInstallationView: View {
     }
     /// What this install method needs to succeed.
     private var installationHint: String {
-        var text = store.settings.automaticInstallation ? AppText.text("安装完成前请勿退出 iPadn。")
+        var text = store.settings.automaticInstallation ? AppText.text("安装完成前请勿退出 uaena 商店。")
             : store.settings.localInstallation ? AppText.text("需先在安装方式中创建证书、安装描述文件并开启信任。")
             : AppText.text("需要已配置的代理规则。")
         if InstallLog.insideLiveContainer && store.settings.automaticInstallation {
-            text += "\n" + AppText.text("在 LiveContainer 中运行时，请在 LiveContainer 里长按 iPadn，打开设置中的「修复文件导入」，一键安装才能弹出系统安装窗口；仍不行时可以改用「本机证书」。")
+            text += "\n" + AppText.text("在 LiveContainer 中运行时，请在 LiveContainer 里长按 uaena 商店，打开设置中的「修复文件导入」，一键安装才能弹出系统安装窗口；仍不行时可以改用「本机证书」。")
         }
         text += proxied ? proxyHint : ""
         text += "\n" + AppText.text("这种方式安装的应用 App Store 无法识别和更新，也不能覆盖设备上已有的 App Store 版本；需要这两项时请改用「原生安装」或导出到电脑安装。")
@@ -314,7 +314,7 @@ struct PackageInstallationView: View {
                         started = true
                         // Until the prompt (or Safari) takes over the screen.
                         openingSystem = true
-                        message = viaBrowser ? AppText.text("请在 Safari 中确认安装，然后回到 iPadn 等待完成。") : AppText.text("请在系统弹窗中确认安装，完成前请勿退出 iPadn。")
+                        message = viaBrowser ? AppText.text("请在 Safari 中确认安装，然后回到 uaena 商店 等待完成。") : AppText.text("请在系统弹窗中确认安装，完成前请勿退出 uaena 商店。")
                         followUpTask?.cancel()
                         followUpTask = Task { @MainActor in
                             if local, !viaBrowser {
@@ -323,8 +323,8 @@ struct PackageInstallationView: View {
                                 if InstallLog.shared.manifestCount == served {
                                     message = nil; started = false; openingSystem = false
                                     issue = proxied
-                                        ? AppText.text("系统没能连接到 iPadn 的本机安装服务。开启代理或 VPN 时，请在代理规则中为 ipadn.localtest.me 添加直连（DIRECT）规则，或暂时关闭代理；也可以改用一键安装。")
-                                        : AppText.text("系统没能连接到 iPadn 的本机安装服务。请在「设置 › 通用 › 关于本机 › 证书信任设置」中确认已开启 iPadn 本机安装 CA；也可以改用一键安装。")
+                                        ? AppText.text("系统没能连接到 uaena 商店 的本机安装服务。开启代理或 VPN 时，请在代理规则中为 ipadn.localtest.me 添加直连（DIRECT）规则，或暂时关闭代理；也可以改用一键安装。")
+                                        : AppText.text("系统没能连接到 uaena 商店 的本机安装服务。请在「设置 › 通用 › 关于本机 › 证书信任设置」中确认已开启 uaena 商店 本机安装 CA；也可以改用一键安装。")
                                     return
                                 }
                                 do { try await Task.sleep(for: .seconds(6)) } catch { return }

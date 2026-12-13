@@ -141,7 +141,7 @@ final class OnDevicePairing: ObservableObject {
                 let hadLiveActivity = hasActiveLiveActivity
                 finish(.finished)
                 if Self.shouldSendFallbackNotification(hasActiveLiveActivity: hadLiveActivity) {
-                    notify(AppText.text("配对完成"), body: AppText.text("回到 iPadn 继续。"))
+                    notify(AppText.text("配对完成"), body: AppText.text("回到 uaena 商店 继续。"))
                 }
             } catch is CancellationError {
                 self?.finish(.idle)
@@ -208,7 +208,7 @@ final class OnDevicePairing: ObservableObject {
         case 3:
             let display = code.map(formattedCode) ?? ""
             return AlertConfiguration(
-                title: LocalizedStringResource("iPadn 配对码：\(display)"),
+                title: LocalizedStringResource("uaena 商店 配对码：\(display)"),
                 body: LocalizedStringResource("在「设置」中输入这个配对码"),
                 sound: .default
             )
@@ -258,7 +258,7 @@ final class OnDevicePairing: ObservableObject {
             update(step: 3, code: code)
             if Self.shouldSendFallbackNotification(hasActiveLiveActivity: hasActiveLiveActivity) {
                 let display = Self.formattedCode(code)
-                notify(AppText.text("iPadn 配对码：\(display)"), body: AppText.text("在「设置」中输入这个配对码。"))
+                notify(AppText.text("uaena 商店 配对码：\(display)"), body: AppText.text("在「设置」中输入这个配对码。"))
             }
         }
     }
@@ -360,7 +360,7 @@ final class OnDevicePairing: ObservableObject {
                 InstallLog.shared.add("pairing code live activity updated (state: \(liveState), bg: \(UIApplication.shared.applicationState != .active))")
                 if liveState != .active {
                     let display = Self.formattedCode(code)
-                    self.notify(AppText.text("iPadn 配对码：\(display)"), body: AppText.text("在「设置」中输入这个配对码。"))
+                    self.notify(AppText.text("uaena 商店 配对码：\(display)"), body: AppText.text("在「设置」中输入这个配对码。"))
                 }
             }
         }

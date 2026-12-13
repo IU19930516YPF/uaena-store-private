@@ -40,7 +40,7 @@ enum DecryptFailureMapper {
             return DecryptFailure(kind: .appGroupUnavailable,
                                   title: AppText.text("解密不可用：签名缺少 App Group"),
                                   reason: AppText.text("系统 FairPlay 只读取共享容器里的安装包，当前签名没有可用的共享容器。"),
-                                  advice: AppText.text("请用包含 App Group 权限的签名重新安装 iPadn 后再试；免费账号或 AltStore 重签无法提供这项能力。"),
+                                  advice: AppText.text("请用包含 App Group 权限的签名重新安装 uaena 商店 后再试；免费账号或 AltStore 重签无法提供这项能力。"),
                                   details: details,
                                   errno: errno)
 

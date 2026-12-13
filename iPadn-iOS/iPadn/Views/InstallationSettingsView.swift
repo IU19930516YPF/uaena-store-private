@@ -81,9 +81,9 @@ struct InstallationSettingsView: View {
                     }
                 } header: { Text("原生安装") } footer: {
                     if OnDevicePairing.isSupported {
-                        Text("通过系统自带的安装服务安装，效果与用电脑安装相同。\n1. 点按「在本机配对」，然后打开「设置 › 隐私与安全性 › 开发者模式」，点按「与 iPadn 配对」，输入 iPadn 显示的配对码。看不到开发者模式时，需要先在该页面开启并重启设备。\n2. 安装前打开 LocalDevVPN 并点按连接，或使用已配置好环回路由的代理工具。\n修改锁屏密码、系统还原后需要重新配对。安装包不会离开这台设备。")
+                        Text("通过系统自带的安装服务安装，效果与用电脑安装相同。\n1. 点按「在本机配对」，然后打开「设置 › 隐私与安全性 › 开发者模式」，点按「与 uaena 商店 配对」，输入 uaena 商店 显示的配对码。看不到开发者模式时，需要先在该页面开启并重启设备。\n2. 安装前打开 LocalDevVPN 并点按连接，或使用已配置好环回路由的代理工具。\n修改锁屏密码、系统还原后需要重新配对。安装包不会离开这台设备。")
                     } else {
-                        Text("通过系统自带的安装服务安装，效果与用电脑安装相同。需要两样东西：\n1. 从 App Store 安装 LocalDevVPN，安装前在其中点按连接。它与其他代理或 VPN 不能同时开启。\n2. 在电脑上用 idevice_pair 为这台设备生成「远程配对（RPPairing）」文件，放进「文件 › 我的 iPhone › iPadn」后点按「导入配对文件」，也可以从其他位置选取。系统更新或还原后可能需要重新生成。\n安装包不会离开这台设备。")
+                        Text("通过系统自带的安装服务安装，效果与用电脑安装相同。需要两样东西：\n1. 从 App Store 安装 LocalDevVPN，安装前在其中点按连接。它与其他代理或 VPN 不能同时开启。\n2. 在电脑上用 idevice_pair 为这台设备生成「远程配对（RPPairing）」文件，放进「文件 › 我的 iPhone › uaena 商店」后点按「导入配对文件」，也可以从其他位置选取。系统更新或还原后可能需要重新生成。\n安装包不会离开这台设备。")
                     }
                 }
                 if pairing.phase != .idle, !showingPairingGuide {
@@ -101,7 +101,7 @@ struct InstallationSettingsView: View {
                     Label("无需描述文件或证书", systemImage: "checkmark.seal")
                     Label("安装包不会离开这台设备", systemImage: "iphone")
                 } header: { Text("一键安装（推荐）") } footer: {
-                    Text("安装时需要联网。安装完成前请勿退出 iPadn。使用代理工具时，请为 api.palera.in 添加直连（DIRECT）规则。")
+                    Text("安装时需要联网。安装完成前请勿退出 uaena 商店。使用代理工具时，请为 api.palera.in 添加直连（DIRECT）规则。")
                 }
             } else if store.settings.localInstallation {
                 Section {
@@ -151,7 +151,7 @@ struct InstallationSettingsView: View {
                 await certLoad
                 if case .success(true) = await pairingImported {
                     hasPairingFile = NativeInstaller.hasPairingFile
-                    store.infoMessage = AppText.text("已从 iPadn 文件夹导入配对文件。请在 LocalDevVPN 中连接后点按「检查连接」。")
+                    store.infoMessage = AppText.text("已从 uaena 商店 文件夹导入配对文件。请在 LocalDevVPN 中连接后点按「检查连接」。")
                 }
             }
             .onDisappear { checkTask?.cancel(); checkTask = nil }
@@ -317,7 +317,7 @@ struct InstallationSettingsView: View {
                 }.value
                 if imported {
                     hasPairingFile = NativeInstaller.hasPairingFile
-                    store.infoMessage = AppText.text("已从 iPadn 文件夹导入配对文件。请在 LocalDevVPN 中连接后点按「检查连接」。")
+                    store.infoMessage = AppText.text("已从 uaena 商店 文件夹导入配对文件。请在 LocalDevVPN 中连接后点按「检查连接」。")
                     return
                 }
             } catch {
@@ -379,7 +379,7 @@ private struct PairingStatusRow: View {
         VStack(alignment: .leading, spacing: 10) {
             switch phase {
             case .waiting:
-                Label("请打开「设置 › 隐私与安全性 › 开发者模式」，点按「与 iPadn 配对」。", systemImage: "gear")
+                Label("请打开「设置 › 隐私与安全性 › 开发者模式」，点按「与 uaena 商店 配对」。", systemImage: "gear")
                     .fixedSize(horizontal: false, vertical: true)
             case .connected:
                 Label("设备已连接，正在开始配对…", systemImage: "iphone.radiowaves.left.and.right")
@@ -423,11 +423,11 @@ private struct PairingGuideView: View {
         NavigationStack {
             Form {
                 Section {
-                    guideRow(1, "打开「设置」前往开发者模式", "点右上角「打开设置」会打开本应用设置页，请点左上角「< 设置」返回首页 ›「隐私与安全性」›「开发者模式」› 选「iPadn」")
-                    guideRow(2, "输入锁屏密码并等待连接", "点击 iPadn 后，如有验证弹窗请先输入锁屏密码并稍候建立连接")
+                    guideRow(1, "打开「设置」前往开发者模式", "点右上角「打开设置」会打开本应用设置页，请点左上角「< 设置」返回首页 ›「隐私与安全性」›「开发者模式」› 选「uaena 商店」")
+                    guideRow(2, "输入锁屏密码并等待连接", "点击 uaena 商店 后，如有验证弹窗请先输入锁屏密码并稍候建立连接")
                     guideRow(3, "输入 6 位配对码", "配对码会在灵动岛、锁屏或此处显示，填入系统弹窗即可")
                 } footer: {
-                    Text("看不到「开发者模式」时，需要先在该页面开启并按提示重启设备。配对期间 iPadn 会在后台保持运行，完成后自动停止。")
+                    Text("看不到「开发者模式」时，需要先在该页面开启并按提示重启设备。配对期间 uaena 商店 会在后台保持运行，完成后自动停止。")
                 }
                 // Nothing to show once pairing is cancelled; an empty card would remain.
                 if pairing.phase != .idle {

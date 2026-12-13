@@ -646,8 +646,6 @@ private struct AccountNavigationDestinationsModifier: ViewModifier {
                     VersionSourceRouteDestination(sourceID: id)
                 case .appUpdate:
                     AppUpdateRouteDestination()
-                case .support:
-                    SupportView()
                 }
             }
             .onAppear { store.accountNav.notePresented(route) }

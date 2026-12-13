@@ -621,7 +621,7 @@ enum NativeInstaller {
         case "lookup":
             return AppText.text("无法读取设备上的应用信息，请重试。")
         case "listen", "accept":
-            return AppText.text("无法开始配对，请确认已允许 iPadn 访问本地网络，然后重试。")
+            return AppText.text("无法开始配对，请确认已允许 uaena 商店 访问本地网络，然后重试。")
         case "timeout":
             return AppText.text("等待配对超时。请重新开始，并在 5 分钟内于「设置」中完成配对。")
         case "package":

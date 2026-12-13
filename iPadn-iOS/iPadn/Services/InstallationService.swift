@@ -397,7 +397,7 @@ enum ManifestBuilder {
         main{text-align:center;padding:24px;max-width:420px}p{color:#6e6e73;line-height:1.5}
         a{display:inline-block;margin-top:12px;padding:12px 40px;border-radius:999px;background:#007aff;color:#fff;font-weight:600;text-decoration:none}
         @media(prefers-color-scheme:dark){body{background:#000;color:#fff}p{color:#98989d}}</style></head>
-        <body><main><h2>\(title)</h2><p>\(escape(AppText.text("如果没有出现安装提示，请点按下方按钮。确认安装后请回到 iPadn，等待安装完成。")))</p>
+        <body><main><h2>\(title)</h2><p>\(escape(AppText.text("如果没有出现安装提示，请点按下方按钮。确认安装后请回到 uaena 商店，等待安装完成。")))</p>
         <a href="\(link)">\(escape(AppText.text("安装")))</a></main></body></html>
         """
     }

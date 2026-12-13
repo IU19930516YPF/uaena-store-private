@@ -873,7 +873,7 @@ struct TFAccountSheet: View {
                 } header: {
                     Text("切换账号")
                 } footer: {
-                    Text("共用 iPadn 账号密码；已授权过的账号切换时会自动恢复 TestFlight 会话，无需每次手动登录。")
+                    Text("共用 uaena 商店 账号密码；已授权过的账号切换时会自动恢复 TestFlight 会话，无需每次手动登录。")
                 }
 
                 // Settings & Diagnostics
@@ -932,7 +932,7 @@ struct TFAccountSheet: View {
                         }
                         .frame(maxWidth: .infinity)
                     } footer: {
-                        Text("仅清除本账号保存的 TestFlight 会话，不会退出 iPadn 商店账号。")
+                        Text("仅清除本账号保存的 TestFlight 会话，不会退出 uaena 商店 商店账号。")
                     }
                 }
             }

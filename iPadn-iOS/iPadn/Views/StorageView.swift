@@ -77,7 +77,7 @@ struct StorageView: View {
                 LabeledContent("安装包", value: measuring ? AppText.text("正在计算…") : AppText.text("\(allEntries.count) 个 · \(total(allEntries).byteLabel)"))
                 if let available { LabeledContent("设备可用空间", value: available.byteLabel) }
             } footer: {
-                Text("安装包保存在 iPadn 中，也可以在「文件」App 的「我的 iPhone › iPadn › Packages」中查看。")
+                Text("安装包保存在 uaena 商店 中，也可以在「文件」App 的「我的 iPhone › uaena 商店 › Packages」中查看。")
             }
             if !older.isEmpty {
                 Section {

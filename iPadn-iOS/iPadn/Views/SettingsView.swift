@@ -85,7 +85,7 @@ struct SettingsView: View {
                 Toggle(isOn: $store.settings.autoInstall) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("下载完成后自动安装")
-                        Text("只有原生安装能在后台自动完成，其他安装方式需要打开 iPadn 后确认。")
+                        Text("只有原生安装能在后台自动完成，其他安装方式需要打开 uaena 商店 后确认。")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                 }
@@ -103,11 +103,11 @@ struct SettingsView: View {
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("关闭「新版本提醒」后，下载页不再显示新版本提示，也不发送通知。")
-                    Text("开启「仅使用 Wi‑Fi 下载」后，只有蜂窝数据时下载会暂停排队，连上 Wi‑Fi 后自动继续。「下载完成后自动安装」使用原生安装时会在后台直接安装，不需要确认（LocalDevVPN 需保持连接）；其他安装方式会在 iPadn 打开时弹出安装。")
-                    Text("下载时在锁定屏幕和灵动岛显示进度。iPadn 在后台时按测得的速度估算进度，回到 iPadn 后更新为实际进度。")
+                    Text("开启「仅使用 Wi‑Fi 下载」后，只有蜂窝数据时下载会暂停排队，连上 Wi‑Fi 后自动继续。「下载完成后自动安装」使用原生安装时会在后台直接安装，不需要确认（LocalDevVPN 需保持连接）；其他安装方式会在 uaena 商店 打开时弹出安装。")
+                    Text("下载时在锁定屏幕和灵动岛显示进度。uaena 商店 在后台时按测得的速度估算进度，回到 uaena 商店 后更新为实际进度。")
                     Text("开启「搜索时优先显示已下架应用」后，关键词搜索会优先将已确认下架并匹配关键词的应用排在结果前排；关闭后恢复原有搜索排序。")
                     if store.downloads.backgroundDownloadsUnavailable && !store.settings.compatibleDownloadMode {
-                        Text("当前签名下系统后台下载无法保存文件，已自动改用应用内下载，下载时请保持 iPadn 在前台。更换签名后可以点按「重新尝试后台下载」。")
+                        Text("当前签名下系统后台下载无法保存文件，已自动改用应用内下载，下载时请保持 uaena 商店 在前台。更换签名后可以点按「重新尝试后台下载」。")
                     } else {
                         Text("如在企业证书重签或特定环境下遇到“无法创建文件”报错，请开启兼容下载模式（使用应用前台直接下载，下载时请保持应用在前台）。")
                     }
@@ -123,7 +123,7 @@ struct SettingsView: View {
                 Toggle("目标价提醒", isOn: $store.settings.targetPrices)
                     .accessibilityIdentifier("settings.target-prices")
             } header: { Text("关注") } footer: {
-                Text("关注的应用有新版本、降价、限免或下架时通知你。后台检查的时间由系统决定，打开 iPadn 时也会检查。")
+                Text("关注的应用有新版本、降价、限免或下架时通知你。后台检查的时间由系统决定，打开 uaena 商店 时也会检查。")
             }
             }
             if page == .lock {
@@ -154,7 +154,7 @@ struct SettingsView: View {
                 if AppLock.method == .unavailable && !store.settings.appLock {
                     Text("这台设备没有设置密码，无法使用应用锁。")
                 } else {
-                    Text("打开 iPadn 或离开一段时间后回来时需要验证身份；多任务界面中也会隐藏内容。下载会在后台照常进行。")
+                    Text("打开 uaena 商店 或离开一段时间后回来时需要验证身份；多任务界面中也会隐藏内容。下载会在后台照常进行。")
                 }
             }
             }
@@ -348,7 +348,7 @@ struct SettingsView: View {
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 3) {
                         HStack(alignment: .firstTextBaseline, spacing: 6) {
-                            Text(verbatim: "iPadn").font(.headline)
+                            Text(verbatim: "uaena 商店").font(.headline)
                             Text(verbatim: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
                                 .font(.subheadline).foregroundStyle(.secondary)
                         }
@@ -360,7 +360,7 @@ struct SettingsView: View {
                 .accessibilityElement(children: .combine)
                 if let update = store.appUpdate {
                     NavigationLink(value: AccountRoute.appUpdate) {
-                        Label("iPadn \(update.version) 可以更新", systemImage: "arrow.down.app.fill")
+                        Label("uaena 商店 \(update.version) 可以更新", systemImage: "arrow.down.app.fill")
                             .foregroundStyle(.tint).fontWeight(.semibold)
                     }
                     .accessibilityIdentifier("settings.app-update")
@@ -387,13 +387,7 @@ struct SettingsView: View {
                             Task { await store.checkAppUpdate() }
                         }
                     }
-                Link("项目与更新", destination: SupportLinks.releases)
-            }
-            Section {
-                NavigationLink(value: AccountRoute.support) { SupportRow() }
-                    .accessibilityIdentifier("settings.support")
-                Link(destination: SupportLinks.telegram) { TelegramChannelRow() }
-                    .accessibilityIdentifier("settings.telegram")
+                Link("项目与更新", destination: URL(string: "https://github.com/IU19930516YPF/uaena-store-private/releases")!)
             }
             }
         }

@@ -15,15 +15,15 @@ enum LocalInstallationIdentityFactory {
             let root: [String: Any] = [
                 "PayloadType": "com.apple.security.root", "PayloadVersion": 1,
                 "PayloadIdentifier": "app.local.iPadn.installation.root." + identifier.uuidString,
-                "PayloadUUID": identifier.uuidString, "PayloadDisplayName": AppText.text("iPadn 本机安装 CA"),
-                "PayloadDescription": AppText.text("仅用于信任此设备上 iPadn 创建的安装服务器。"),
+                "PayloadUUID": identifier.uuidString, "PayloadDisplayName": AppText.text("uaena 商店 本机安装 CA"),
+                "PayloadDescription": AppText.text("仅用于信任此设备上 uaena 商店 创建的安装服务器。"),
                 "PayloadCertificateFileName": "iPadn-local-root.cer", "PayloadContent": rootCertificate
             ]
             return try PropertyListSerialization.data(fromPropertyList: [
                 "PayloadType": "Configuration", "PayloadVersion": 1,
                 "PayloadIdentifier": "app.local.iPadn.installation." + identifier.uuidString,
-                "PayloadUUID": UUID().uuidString, "PayloadDisplayName": AppText.text("iPadn 本机安装证书"),
-                "PayloadDescription": AppText.text("由此设备上的 iPadn 创建。安装后在设置中为该 CA 启用完全信任，才能使用本机 HTTPS 安装。"),
+                "PayloadUUID": UUID().uuidString, "PayloadDisplayName": AppText.text("uaena 商店 本机安装证书"),
+                "PayloadDescription": AppText.text("由此设备上的 uaena 商店 创建。安装后在设置中为该 CA 启用完全信任，才能使用本机 HTTPS 安装。"),
                 "PayloadContent": [root]
             ], format: .xml, options: 0)
         }

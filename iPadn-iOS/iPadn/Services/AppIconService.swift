@@ -151,7 +151,7 @@ final class AppIconService: ObservableObject {
         defer { changing = false }
         if simulatesChanges { current = choice; return }
         guard choice.alternateName.map({ Self.bundledAlternateIsAvailable($0) }) ?? true else {
-            throw ToolError.message(AppText.text("当前安装的 iPadn 缺少图标资源，无法更换图标"))
+            throw ToolError.message(AppText.text("当前安装的 uaena 商店 缺少图标资源，无法更换图标"))
         }
         reconciliation?.cancel()
         reconciliation = nil
